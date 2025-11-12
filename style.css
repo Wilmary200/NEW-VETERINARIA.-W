@@ -1,0 +1,315 @@
+/* ================================================================= */
+/* 1. Variables CSS Personalizadas (Paleta de Colores) */
+/* ================================================================= */
+:root {
+    /* Paleta de Colores */
+    --color-primary: #D4A373; /* Azul Oscuro */
+    --color-secondary: #F5F3E0; /* Turquesa */
+    --color-accent: #000000; /* Naranja/Amarillo Acento */
+    --color-light: #c31313;
+    --color-white: #ffffff;
+    
+    /* Variables de Estructura */
+    --navbar-height: 56px;
+    --section-padding: 5rem 0;
+    
+    /* Tipografía */
+    --font-family-base: 'Arial', sans-serif;
+}
+
+/* ================================================================= */
+/* 2. Estilos Generales y Tipografía */
+/* ================================================================= */
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-light);
+    color: var(--color-primary);
+    padding-top: var(--navbar-height); /* Para evitar que el contenido se solape con la nav fija */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+
+/* Clases de utilidad para colores de Bootstrap */
+.text-primary { color: var(--color-primary) !important; }
+.bg-primary { background-color: var(--color-primary) !important; }
+.text-secondary { color: var(--color-secondary) !important; }
+.bg-secondary-alt { background-color: var(--color-secondary) !important; }
+.text-accent { color: var(--color-accent) !important; }
+.bg-primary-alt { background-color: var(--color-primary) !important; }
+
+/* ================================================================= */
+/* 3. Navegación y Header */
+/* ================================================================= */
+.navbar {
+    background-color: var(--color-primary) !important;
+    transition: background-color 0.3s ease;
+}
+
+.navbar-brand, .nav-link {
+    font-weight: 600;
+    color: var(--color-white) !important;
+}
+
+.nav-link:hover {
+    color: var(--color-accent) !important;
+}
+
+/* ================================================================= */
+/* 4. Sección Inicio (Banner) */
+/* ================================================================= */
+.hero-banner {
+    /* Imagen destacada: https://images.unsplash.com/photo-1583337130417-3346a1be7dee */
+    background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), 
+                url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee') no-repeat center center;
+    background-size: cover;
+    height: 100vh; /* Altura 100% del viewport */
+    width: 100%; /* Ancho 100% del contenedor */
+    position: relative;
+    padding: var(--section-padding);
+}
+
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+}
+
+.z-index-1 {
+    z-index: 1;
+}
+
+.btn-cta {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-primary);
+    transition: all 0.3s ease;
+}
+
+.btn-cta:hover {
+    background-color: #e0940d; /* Un tono más oscuro */
+    border-color: #e0940d;
+    color: var(--color-white);
+    transform: scale(1.05);
+}
+
+/* ================================================================= */
+/* 5. Estilos para Cards (Servicios y Equipo) */
+/* ================================================================= */
+.card {
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Servicios Cards */
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.service-img {
+    height: 200px;
+    object-fit: cover; /* Imagen responsive con object-fit: cover */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+/* Equipo Cards */
+.team-card {
+    background: transparent;
+}
+
+.team-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 100%;
+    object-fit: cover;
+    /* INICIO DE LA MODIFICACIÓN: AÑADIDO/AJUSTADO PARA CÍRCULO PERFECTO */
+    border-radius: 50%; 
+    /* FIN DE LA MODIFICACIÓN */
+    border: 5px solid var(--color-secondary);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ================================================================= */
+/* 6. Testimonios (Carrusel) */
+/* ================================================================= */
+.testimonial-card {
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    background-color: var(--color-white);
+    padding: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.testimonial-photo {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 3px solid var(--color-accent);
+}
+
+/* Animación de Latido del Corazón */
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.heart-beat-effect:hover {
+    animation: heartBeat 1s infinite;
+}
+
+/* Bordes Animados Arcoíris */
+/* Definición de la animación de borde arcoíris */
+@keyframes rainbow-border {
+    0% { border-color: #ff0000; }
+    14% { border-color: #ff7f00; }
+    28% { border-color: #ffff00; }
+    42% { border-color: #00ff00; }
+    57% { border-color: #0000ff; }
+    71% { border-color: #4b0082; }
+    85% { border-color: #9400d3; }
+    100% { border-color: #ff0000; }
+}
+
+/* Aplicación de los bordes con diferentes puntos de inicio de la animación */
+.border-rainbow-1 { 
+    border: 3px solid transparent; 
+    animation: rainbow-border 8s infinite linear 0s; 
+}
+.border-rainbow-2 { 
+    border: 3px solid transparent; 
+    animation: rainbow-border 8s infinite linear 1s; /* Desfase de 1s */
+}
+.border-rainbow-3 { 
+    border: 3px solid transparent; 
+    animation: rainbow-border 8s infinite linear 2s; /* Desfase de 2s */
+}
+.border-rainbow-4 { 
+    border: 3px solid transparent; 
+    animation: rainbow-border 8s infinite linear 3s; /* Desfase de 3s */
+}
+
+/* Estilos para los botones de control fuera del carrusel */
+.carousel-control-prev-custom,
+.carousel-control-next-custom {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    transition: all 0.3s ease;
+}
+
+.carousel-control-prev-custom:hover,
+.carousel-control-next-custom:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* Ajuste para card-group en el carrusel para móvil */
+@media (max-width: 767px) {
+    .carousel-item .row > .col {
+        flex: 0 0 100%; /* Mostrar solo 1 card por vista en móvil */
+        max-width: 100%;
+    }
+}
+
+
+/* ================================================================= */
+/* 7. Sección Contacto y Formulario */
+/* ================================================================= */
+.contact-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Animación al hacer hover en tarjeta de contacto */
+.contact-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.hover-accent:hover {
+    color: var(--color-accent) !important;
+}
+
+/* Botón de WhatsApp */
+.btn-whatsapp {
+    background-color: #25D366; /* Color de WhatsApp */
+    border-color: #25D366;
+    color: var(--color-white);
+}
+
+.btn-whatsapp:hover {
+    background-color: #128C7E;
+    border-color: #128C7E;
+    color: var(--color-white);
+}
+
+/* Estilo de formulario con sombra */
+#contactForm {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+/* Estilo de botón de submit */
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+}
+
+/* ================================================================= */
+/* 8. Footer */
+/* ================================================================= */
+.footer {
+    background-color: var(--color-primary);
+}
+
+.footer a {
+    color: var(--color-white);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: var(--color-accent);
+}
+
+.social-icons a {
+    color: var(--color-secondary);
+}
+
+.social-icons a:hover {
+    color: var(--color-accent);
+}
+
+
+/* ================================================================= */
+/* 9. Media Queries para Responsividad */
+/* ================================================================= */
+@media (min-width: 992px) {
+    /* Ajuste para el padding de sección en escritorio */
+    main section {
+        padding: 6rem 0;
+    }
+
+    /* Ajuste de tipografía en escritorio */
+    .hero-banner h1 {
+        font-size: 3.5rem;
+    }
+}
